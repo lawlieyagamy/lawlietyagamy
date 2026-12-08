@@ -1,1 +1,41 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Syntaxia — Eliminar cuenta</title><style>body{font:16px/1.7 system-ui,sans-serif;background:#f4f6fa;color:#202938}main{max-width:760px;margin:32px auto;padding:28px;background:white;border-radius:16px}a,h1{color:#2547a5}</style></head><body><main><h1>Syntaxia — Eliminar cuenta</h1><p><a href="./">Política de privacidad / Privacy policy</a></p><h2>Solicitar eliminación</h2><p>Para solicitar la eliminación de tu cuenta y sus datos, envía un correo a la dirección de asistencia de Syntaxia que aparece en su ficha de Google Play, con el asunto “Eliminar cuenta Syntaxia”. Indica el correo asociado a tu cuenta o tu identificador de perfil. No envíes contraseñas ni códigos de acceso. Podremos solicitar una comprobación de titularidad.</p><p>La solicitud abarca el perfil, progreso, experiencia, niveles, rachas, actividades y lecciones completadas, así como los datos de autenticación asociados. Los datos necesarios para cumplir obligaciones legales o prevenir fraude podrán conservarse durante el período necesario; los respaldos y registros técnicos están sujetos a los ciclos de retención del proveedor.</p><hr><section lang="en"><h2>Request account deletion</h2><p>Send an email to the Syntaxia support address listed on Google Play with the subject “Delete Syntaxia account”. Include the email associated with your account or your profile identifier. Do not send passwords or access codes. We may request verification of account ownership.</p><p>The request covers your profile, progress, XP, levels, streaks, activities, completed lessons and associated authentication data. Information necessary for legal obligations or fraud prevention may be retained as necessary; backups and technical logs are subject to provider retention cycles.</p></section></main></body></html>
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Syntaxia — Eliminar cuenta / Delete account</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#202938;font:16px/1.65 system-ui,sans-serif}main{max-width:760px;margin:32px auto;padding:28px;background:white;border-radius:16px}h1,h2{line-height:1.2}a{color:#2547a5}h1{color:#2547a5}fieldset{border:1px solid #d5d9e2;border-radius:12px;padding:20px}label{display:block;margin:12px 0 4px;font-weight:600}input:not([type=checkbox]){width:100%;padding:12px;border:1px solid #aeb8ca;border-radius:8px;font:inherit}button{background:#b42318;color:white;padding:14px 20px;border:0;border-radius:9px;font:inherit;font-weight:700;cursor:pointer}button:disabled{opacity:.55;cursor:default}.note{color:#596579;font-size:.9rem}#status{white-space:pre-wrap}hr{border:0;border-top:1px solid #d5d9e2;margin:28px 0}@media(max-width:600px){main{margin:0;border-radius:0;padding:22px}}
+</style></head><body><main>
+<p><a href="./">Política de privacidad / Privacy policy</a></p><h1>Eliminar cuenta de Syntaxia</h1>
+<p>Solicita aquí la eliminación permanente de tu cuenta y sus datos asociados, sin instalar la aplicación. Inicia sesión con tu cuenta de Syntaxia para verificar tu titularidad.</p>
+<form id="delete-form"><fieldset><legend>Solicitar eliminación / Request deletion</legend>
+<label for="email">Correo electrónico / Email</label><input id="email" type="email" autocomplete="username" required>
+<label for="password">Contraseña / Password</label><input id="password" type="password" autocomplete="current-password" required>
+<label><input id="confirm" type="checkbox" required> Confirmo que deseo solicitar la eliminación permanente de mi cuenta y progreso. / I request permanent deletion of my account and learning progress.</label>
+<button id="submit" type="submit">Solicitar eliminación de cuenta / Request deletion</button>
+<p id="status" role="status" aria-live="polite"></p>
+<p class="note">La solicitud se registra en el servidor para su revisión por el desarrollador. No elimina la cuenta de inmediato. / Your request is recorded for developer review. Your account is not deleted immediately.</p>
+</fieldset></form>
+<h2>¿Qué datos se eliminan?</h2><p>Una vez procesada la solicitud, se elimina la cuenta de autenticación y los datos asociados: perfil, identificador, correo electrónico, progreso, XP, niveles, rachas, resultados, actividades y lecciones completadas, así como la entrada del ranking.</p>
+<h2>Datos que pueden conservarse</h2><p>Los registros necesarios para obligaciones legales o prevención de fraude podrán conservarse durante el período exigido. Los registros técnicos y copias de seguridad pueden permanecer hasta que caduquen según los plazos del proveedor. No se promete un plazo fijo para datos sujetos a esas obligaciones. La eliminación del progreso es irreversible.</p>
+<p>Si no recuerdas tu contraseña o utilizas otro método de inicio de sesión, contacta al correo de asistencia de Syntaxia publicado en su ficha de Google Play y solicita el borrado desde el correo asociado a tu cuenta. No envíes contraseñas ni códigos de acceso por correo.</p>
+<hr><section lang="en"><h2>Delete your Syntaxia account</h2><p>Use the form above to sign in to your Syntaxia account and submit a deletion request. The request is recorded for review by the developer, not processed immediately.</p><p>Once processed, your authentication account, email, profile, account identifier, progress, XP, levels, streaks, results, activities, completed lessons and ranking entry will be deleted. Information required for legal obligations or fraud prevention may be retained as necessary. Technical logs and backups may remain until expiration under the provider's retention schedule. Learning progress deletion is irreversible.</p><p>If you cannot sign in, email Syntaxia support using the contact address listed on Google Play. Never email passwords or access codes.</p></section>
+</main><script>
+const base='https://giexwgkipbcdvfrkuygj.supabase.co';
+const key='sb_publishable_yjv8Vw9Zq7Iz_sYjLengTA_rhTOu464';
+const form=document.getElementById('delete-form'), status=document.getElementById('status'), button=document.getElementById('submit'), password=document.getElementById('password');
+form.addEventListener('submit',async(e)=>{
+ e.preventDefault();
+ if(!document.getElementById('confirm').checked)return;
+ button.disabled=true; status.textContent='Verificando cuenta… / Verifying account…';
+ let token;
+ try{
+  const login=await fetch(base+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:key,'Content-Type':'application/json'},body:JSON.stringify({email:document.getElementById('email').value.trim(),password:password.value})});
+  const session=await login.json(); password.value='';
+  if(!login.ok||!session.access_token){status.textContent='No se pudo iniciar sesión. Revisa tus credenciales o contacta a asistencia. / Could not sign in. Check your credentials or contact support.';return;}
+  token=session.access_token;
+  const response=await fetch(base+'/rest/v1/rpc/request_account_deletion',{method:'POST',headers:{apikey:key,Authorization:'Bearer '+token,'Content-Type':'application/json'},body:'{}'});
+  const result=await response.json();
+  if(!response.ok||result.ok!==true)throw new Error('request failed');
+  status.textContent='Solicitud registrada correctamente. El desarrollador revisará el borrado de tu cuenta. / Request recorded successfully. The developer will review your account deletion.';
+  form.reset();
+ }catch{status.textContent='No se pudo registrar la solicitud. Intenta nuevamente o contacta a asistencia. / Unable to record request. Try again or contact support.';}
+ finally{password.value='';token=undefined;button.disabled=false;}
+});
+</script></body></html>
